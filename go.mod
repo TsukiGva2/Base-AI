@@ -1,3 +1,3 @@
-module github.com/TsukiGva2/mytempo-pulse
+module github.com/OWNER/PROJECT
 
 go 1.27.4

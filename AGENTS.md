@@ -30,6 +30,7 @@ The key words MUST, MUST NOT, SHOULD, and SHOULD NOT follow RFC 2119.
 
 ## This project
 
+New repo from this template: run `make init MODULE=github.com/<owner>/<name>` once (renames the module, lint config and root package, and enables hooks).
 Run `make check` to execute `golangci-lint run` and `go test -race ./...`.
 `make check` also bans panic and fmt.Print*, rejects ignored errors (`_`), and fails if a changed package has no tests.
 Logging: use `log/slog` with an injected `*slog.Logger` (never the global). JSON handler in production, text handler locally. Constant messages, data as typed attributes with snake_case keys. Log an error once, where it is handled; do not log and also return it. Never log secrets, tokens or personal data.

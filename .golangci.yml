@@ -8,7 +8,7 @@ linters:
         main:
           allow:
             - $gostd
-            - github.com/TsukiGva2/mytempo-pulse
+            - github.com/OWNER/PROJECT
     errcheck:
       check-type-assertions: true
       check-blank: true
@@ -55,7 +55,7 @@ formatters:
       sections:
         - standard
         - default
-        - prefix(github.com/TsukiGva2/mytempo-pulse)
+        - prefix(github.com/OWNER/PROJECT)
 
 issues:
   max-issues-per-linter: 0
