@@ -1,0 +1,62 @@
+version: "2"
+
+linters:
+  default: all
+  settings:
+    depguard:
+      rules:
+        main:
+          allow:
+            - $gostd
+            - github.com/TsukiGva2/mytempo-pulse
+    errcheck:
+      check-type-assertions: true
+      check-blank: true
+    exhaustive:
+      default-signifies-exhaustive: false
+    forbidigo:
+      forbid:
+        - pattern: ^panic$
+          msg: return an error instead of panicking
+        - pattern: ^fmt\.Print(f|ln)?$
+          msg: return or log errors; do not print them
+        - pattern: ^log\.(Print|Fatal|Panic)(f|ln)?$
+          msg: use the injected *slog.Logger
+    gocritic:
+      enable-all: true
+    govet:
+      enable-all: true
+    misspell:
+      locale: US
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    sloglint:
+      attr-only: true          # slog.String("k", v), never loose "k", v pairs
+      no-global: all           # no slog.Info(...); pass a *slog.Logger in
+      context: scope           # use InfoContext etc. when a ctx is in scope
+      static-msg: true         # message is a constant; data goes in attributes
+      key-naming-case: snake
+      forbidden-keys: [time, level, msg, source]
+    staticcheck:
+      checks:
+        - all
+
+formatters:
+  enable:
+    - gofumpt
+    - gci
+  settings:
+    gofumpt:
+      extra:
+        group-params: true
+        clothe-returns: true
+    gci:
+      sections:
+        - standard
+        - default
+        - prefix(github.com/TsukiGva2/mytempo-pulse)
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
