@@ -13,6 +13,7 @@ A Go repository template for AI-assisted development: an AI agent writes the cod
 - **Pre-commit hook**: `gitleaks` on staged changes (`make hooks`).
 - **CI** (`.github/workflows/ci.yml`): runs `make check` on every push to `main` and every pull request.
 - **PR-Agent review** (`.github/workflows/pr-agent.yml`): an AI reviewer (Kimi K2.6 via OpenRouter) that describes each pull request and reviews only what the linters cannot catch: logic bugs, missing tests, security design and naming.
+  Example: [#1](https://github.com/TsukiGva2/Base-AI/pull/1), with the generated description, the review and the run cost.
 
 ## Start a new project
 
