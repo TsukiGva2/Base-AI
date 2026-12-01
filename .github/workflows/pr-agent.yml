@@ -7,9 +7,7 @@ on:
 jobs:
   review:
     runs-on: ubuntu-latest
-    # Disabled in this template. To enable: add the OPENROUTER_API_KEY repo secret, then
-    # replace the next line with: if: github.event.pull_request.draft == false
-    if: false
+    if: github.event.pull_request.draft == false
     permissions:
       contents: read
       issues: write
