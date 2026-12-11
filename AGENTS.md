@@ -28,6 +28,10 @@ The key words MUST, MUST NOT, SHOULD, and SHOULD NOT follow RFC 2119.
 16. Run `make check` before reporting done. Say what ran and what did not; MUST NOT report a check that did not run as passed.
 17. Stop after 2 failed fixes for the same failing check: report what fails and what you tried instead of looping.
 
+## Data
+
+18. If the project stores data, every action that changes state MUST write an audit row in the same transaction as the change, through the project's one audit function: actor, action, entity and id, request ID, result (`ok`, `denied`, `error`), and the changed fields without secrets or personal data. The app's database user MUST NOT be able to update or delete audit rows. A new or changed action MUST come with a test that checks its audit row.
+
 ## This project
 
 New repo from this template: run `make init MODULE=github.com/<owner>/<name>` once (renames the module, lint config and root package, and enables hooks).
