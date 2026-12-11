@@ -30,7 +30,7 @@ The key words MUST, MUST NOT, SHOULD, and SHOULD NOT follow RFC 2119.
 
 ## Data
 
-18. If the project stores data, every action that changes state MUST write an audit row in the same transaction as the change, through the project's one audit function: actor, action, entity and id, request ID, result (`ok`, `denied`, `error`), and the changed fields without secrets or personal data. The app's database user MUST NOT be able to update or delete audit rows. A new or changed action MUST come with a test that checks its audit row.
+18. If the project stores data, every action that changes state MUST write an audit row in the same transaction as the change, through the project's one audit function: actor, action, entity and id, request ID, result (`ok`, `denied`, `error`), and the changed fields. Personal and secret values MUST NOT go in the audit row: reference records by internal id. Records about people MUST be soft-deleted or anonymised, never hard-deleted, and deletes, anonymisations and permission changes MUST record a reason. The app's database user MUST NOT be able to update or delete audit rows. A new or changed action MUST come with a test that checks its audit row.
 
 ## This project
 
