@@ -24,6 +24,8 @@ linters:
           msg: use the injected *slog.Logger
     gocritic:
       enable-all: true
+      disabled-checks:
+        - unnamedResult # contradicts nonamedreturns
     govet:
       enable-all: true
     misspell:
